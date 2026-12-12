@@ -1,0 +1,145 @@
+# 1.输入一个字符串，判断字符串中有多少个字母？多少个数字？多少个其他符号
+# 例如:'hello, nice to meet you. i am 18. my birthday is 1999-05-23'
+#     -- 结果: 字母的个数为33个，数字个数为10个， 其他字符为16个
+str_input = input("请输入字符串")
+al_num = 0
+other_num = 0
+dig_num = 0
+
+for ch in str_input:
+    if ch.isdigit():
+        dig_num += 1
+    elif ch.isalpha():
+        al_num += 1
+    else:
+        other_num += 1
+
+print(f"结果: 字母的个数为{al_num}个，数字个数为{dig_num}个，其他字符为{other_num}个")
+
+# 2.以下是一段歌词，请从这段歌词中统计出朋友出现的次数。
+# “这些年一个人，风也过，雨也走，有过泪，有过错, 还记得坚持甚么，真爱过才会懂，会寂寞会回首，终有梦终有你在心中。朋友一生一起走，那些日子不再有，一句话，一辈子，一生情，一杯酒。朋友不曾孤单过，一声朋友你会懂，还有伤，还有痛，还要走，还有我。”
+lry = "这些年一个人，风也过，雨也走，有过泪，有过错, 还记得坚持甚么，真爱过才会懂，会寂寞会回首，终有梦终有你在心中。朋友一生一起走，那些日子不再有，一句话，一辈子，一生情，一杯酒。朋友不曾孤单过，一声朋友你会懂，还有伤，还有痛，还要走，还有我。"
+times = len(lry.split("朋友")) - 1
+print(f"‘朋友’出现的次数为{times}")
+# 3.编写敏感词过滤程序
+# 说明：在网络程序中，如聊天室、聊天软件等，经常需要对一些用户所提交的聊天内容中的敏感性词语进行过滤。如“赌博”、“博彩”、“爆炸”、“恐怖”、“枪”、“军火”等，这些都不可以在网上进行传播，要求输入一段文本，如果包含以上的敏感词汇，需要*替换掉
+# 例如：“军火走私” ---- 结果为 "**走私"
+sensitive_words = ["赌博", "博彩", "爆炸", "恐怖", "枪", "军火"]
+
+text = input("请输入一段文本：")
+
+for word in sensitive_words:
+    text = text.replace(word, "*" * len(word))
+
+print("过滤后的文本：", text)
+# 4.输入一个用户名，判断用户名是否合法。用户名要求：由英文字母或数字组成，长度是6到12位
+# 例如：‘abcd’ --- 不合法  "123456" -- 合法 ‘ABC23’ -- 不合法   ‘ABC123’ -- 合法
+# “abc 124” --- 不合法
+user_name = input("请输入用户名")
+flag = 1
+
+if not (6 <= len(user_name) <= 12):
+    flag = 0
+else:
+    for ch in user_name:
+        if not (ch.isascii() and (ch.isalpha() or ch.isdigit())):
+            flag = 0
+            break
+
+if flag:
+    print("合法")
+else:
+    print("不合法")
+# 5.随机生成长度为5的验证码， 验证码的组成是英文字母或者数字
+import random
+
+code_list = []
+for i in range(5):
+    if random.choice([True, False]):
+  
+        if random.choice([True, False]):
+            code_list.append(chr(random.randint(65, 90)))  
+        else:
+            code_list.append(chr(random.randint(97, 122))) 
+    else:
+        code_list.append(str(random.randint(0, 9)))       
+
+random.shuffle(code_list)          
+code = "".join(code_list)        
+print(code)
+# 6.实现将字符串  "1,2,3"   变成列表 ["1","2","3"]
+num_st = "1,2,3"
+res_li = num_st.split(",")
+print(res_li)
+# 7.判断输入的字符串是否是 .py 结束
+st = input("请输入字符串")
+if st.endswith(".py"):
+    print(f"{st}是以.py为结束")
+else:
+    print(f"{st}不是以.py为结束")
+# 选做题
+# 1.输入一个字符串，将字符串中所有的数字符取出来产生一个新的字符串 
+# 例如： 输入: 'abc1shj23kls99+2kkk'   输出： '123992'
+
+st = input("请输入字符串")
+res = ""
+for i in st:
+    if i.isdigit():
+        res += i
+print(f"结果为{res}")
+
+# 2.输入用户名，判断用户名是否合法，用户名的要求：必须由数字和字母且只能有数字和字母，并且第一个字符是大写字母
+# 例如：  'Abc'  — 不合法    '123'  — 不合法   'abc123'  — 不合法    'Abc123ahs' — 合法
+
+user_name = input("请输入用户名")
+flag = -1
+for st1 in user_name:
+    if st.isdigit():
+        flag += 1
+        break
+for st2 in user_name:
+    if st.isalpha():
+        flag += 1
+        break
+if user_name.isalnum and flag and user_name[0].isupper:
+    print("合法")
+else:
+    print("不合法")
+
+
+# 3.输入两个字符串，打印两个字符串中公共的字符，如果没有公共字符打印 公共字符不存在
+# 例如： 字符串1为 abc123a , 字符串2为  huak33 , 打印 a3
+
+st1 = input("请输入字符串1")
+st2 = input("请输入字符串2")
+res = ""
+for st in st1:
+    if st2.find(st)!= -1:
+        res += st
+if len(res):
+    print(res)
+else:
+    print("公共字符不存在")
+
+# 4.如下字符串:  "01#张三#60-02#李四#90-03#王五#70", 每一部分表示  学号#姓名#分数，提取学生信息存放于列表中，列表形式如下：
+# 结果显示为:
+# [{"学号":'02', '姓名':'李四', '分数':90}, {"学号":'03', '姓名':'王五', '分数':70}, {"学号":'01', '姓名':'张三', '分数':60}]
+
+s = "01#张三#60-02#李四#90-03#王五#70"
+
+students = []
+
+# 先按 '-' 拆分出每个学生信息
+for item in s.split("-"):
+    # 再按 '#' 拆分学号、姓名、分数
+    sid, name, score = item.split("#")
+    students.append({
+        "学号": sid,
+        "姓名": name,
+        "分数": int(score)
+    })
+
+# 按分数从高到低排序
+students.sort(key=lambda x: x["分数"], reverse=True)
+
+print(students)
